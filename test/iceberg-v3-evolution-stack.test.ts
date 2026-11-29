@@ -4,6 +4,7 @@ import {
 import {
     Template,
 } from 'aws-cdk-lib/assertions';
+
 import {
     IcebergV3EvolutionStack,
 } from '../lib/iceberg-v3-evolution-stack';

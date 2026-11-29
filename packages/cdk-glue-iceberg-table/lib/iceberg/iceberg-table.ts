@@ -17,6 +17,7 @@ import {
 import {
     Construct,
 } from 'constructs';
+
 import {
     IcebergDataFormat,
     IcebergFormatVersion,

@@ -4,6 +4,7 @@ import * as path from 'path';
 import {
     spawnSync,
 } from 'child_process';
+
 import {
     App,
     CfnParameter,
@@ -16,6 +17,7 @@ import {
     CfnTable,
     Database,
 } from 'aws-cdk-lib/aws-glue';
+
 import {
     IcebergColumn,
     IcebergFormatVersion,

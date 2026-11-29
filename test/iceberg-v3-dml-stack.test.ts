@@ -5,6 +5,7 @@ import {
     Match,
     Template,
 } from 'aws-cdk-lib/assertions';
+
 import {
     IcebergV3DmlStack,
 } from '../lib/iceberg-v3-dml-stack';

@@ -47,10 +47,8 @@ arceus/
 │       ├── test/iceberg/               # Unit tests for the construct
 │       ├── test/packed-consumer/       # Fixture installed from the PR's npm pack tarball (not shipped)
 │       ├── test/python-smoke/          # Runs the Python examples from README.md and docs/format-version-3.md against the built wheel (not shipped)
-│       ├── package.json                # The published manifest (jsii config + version)
+│       ├── package.json                # The published manifest (jsii + max-lint config + version)
 │       ├── tsconfig.dev.json           # tsconfig for ESLint + ts-jest (jsii owns tsconfig.json)
-│       ├── jest.config.js
-│       ├── eslint.config.js
 │       ├── README.md                   # Consumer-facing docs (the npm page)
 │       └── LICENSE
 ├── bin/arceus.ts                       # CDK app entry point (the demo app)
@@ -101,8 +99,6 @@ arceus/
 │   └── integ-test-setup.md             # AWS-side prerequisites for the integ-test workflow
 ├── cdk.json                            # CDK app config (app: bin/arceus.ts)
 ├── tsconfig.json                       # Demo-app tsconfig (used by ESLint and ts-node)
-├── jest.config.js                      # Demo stack tests
-├── eslint.config.js
 └── .github/workflows/
     ├── ci.yml                          # Lint + test + jsii build + Python package + wheel smoke + pack + e2e-consumer + packed-consumer + peer-floor + release-policy
     ├── publish.yml                     # Trusted-publish the package to npm + PyPI on version bump, then tag and create the GitHub release
@@ -138,10 +134,11 @@ npm run test --workspace cdk-glue-iceberg-table
 cd packages/cdk-glue-iceberg-table && npm run build
 ```
 
-Coverage is gated at 95% statements / branches / lines / functions on
-the package's `lib/**/*.ts` (via `coverageThreshold.global` in
-`packages/cdk-glue-iceberg-table/jest.config.js`) and on the demo
-app's `lib/**/*.ts` (via the root `jest.config.js`).
+Coverage is gated at 95% statements / branches / lines / functions via
+`max-lint` on the package's `lib/**/*.ts` (configured under `"max-lint"` in
+`packages/cdk-glue-iceberg-table/package.json`) and on the demo app's
+`lib/**/*.ts` and `.github/scripts/**/*.js` (configured under `"max-lint"` in
+the root `package.json`).
 
 ## How the CI / publish / integ-test gates fit together
 
