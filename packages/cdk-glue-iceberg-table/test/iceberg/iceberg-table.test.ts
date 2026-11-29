@@ -1,6 +1,8 @@
 import {
     App,
     CfnParameter,
+    CfnResource,
+    IResource,
     Lazy,
     RemovalPolicy,
     Stack,
@@ -15,6 +17,7 @@ import {
 } from 'aws-cdk-lib/aws-glue';
 
 import {
+    IIcebergTable,
     IcebergColumn,
     IcebergDataFormat,
     IcebergEdgeAlgorithm,
@@ -689,6 +692,25 @@ describe('IcebergTable — happy path', () => {
                     }),
                 },
             },
+        });
+    });
+
+    it('exposes a constructed table typed as IIcebergTable as an IResource for node.addDependency', () => {
+        const {
+            stack, database,
+        } = makeStack();
+        const constructed = new IcebergTable(stack, 'Tbl', props(database));
+        const table: IIcebergTable = constructed;
+        const _resource: IResource = table;
+        const dependent = new CfnResource(stack, 'Dependent', {
+            type: 'Custom::Dependent',
+        });
+        dependent.node.addDependency(table);
+
+        Template.fromStack(stack).hasResource('Custom::Dependent', {
+            DependsOn: [
+                stack.getLogicalId(constructed.resource),
+            ],
         });
     });
 });
@@ -1951,6 +1973,26 @@ describe('IcebergTable.fromIcebergTableAttributes', () => {
             })}/p/`,
         });
         expect(stack.resolve(table.tableArn)).toBeDefined();
+    });
+
+    it('returns an IIcebergTable assignable to IResource with stack, node, env, and addDependency support', () => {
+        const {
+            stack, database,
+        } = makeStack();
+        const imported: IIcebergTable = IcebergTable.fromIcebergTableAttributes(stack, 'Imported', {
+            database,
+            tableName: 'pre_existing',
+            location: 's3://other-bucket/pre_existing/',
+        });
+        const _resource: IResource = imported;
+        const dependent = new CfnResource(stack, 'Dependent', {
+            type: 'Custom::Dependent',
+        });
+        dependent.node.addDependency(imported);
+
+        expect(imported.stack).toBe(stack);
+        expect(imported.node.id).toBe('Imported');
+        expect(imported.env.account).toBe('123456789012');
     });
 });
 

@@ -1,4 +1,5 @@
 import {
+    IResource,
     Resource,
     Stack,
     RemovalPolicy,
@@ -140,7 +141,7 @@ export interface IcebergTableProps {
 }
 
 /** Public interface implemented by `IcebergTable` and by import shims. */
-export interface IIcebergTable {
+export interface IIcebergTable extends IResource {
     /** Glue ARN of the table. */
     readonly tableArn: string;
 

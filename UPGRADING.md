@@ -5,6 +5,8 @@ yet released are under Unreleased.
 
 ## Unreleased
 
+`IIcebergTable` now extends `IResource` from `aws-cdk-lib`. Callers of `IcebergTable` and `IcebergTable.fromIcebergTableAttributes` need no change; custom implementations of `IIcebergTable` must also implement `IResource`.
+
 ## 0.23.0
 
 `IcebergType` and `IcebergPartitionTransform` constructors are now private and
