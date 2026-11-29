@@ -701,13 +701,12 @@ describe('IcebergTable — happy path', () => {
         } = makeStack();
         const constructed = new IcebergTable(stack, 'Tbl', props(database));
         const table: IIcebergTable = constructed;
-        const resource: IResource = table;
+        const _resource: IResource = table;
         const dependent = new CfnResource(stack, 'Dependent', {
             type: 'Custom::Dependent',
         });
         dependent.node.addDependency(table);
 
-        expect(resource).toBe(constructed);
         Template.fromStack(stack).hasResource('Custom::Dependent', {
             DependsOn: [
                 stack.getLogicalId(constructed.resource),
@@ -1985,13 +1984,12 @@ describe('IcebergTable.fromIcebergTableAttributes', () => {
             tableName: 'pre_existing',
             location: 's3://other-bucket/pre_existing/',
         });
-        const resource: IResource = imported;
+        const _resource: IResource = imported;
         const dependent = new CfnResource(stack, 'Dependent', {
             type: 'Custom::Dependent',
         });
         dependent.node.addDependency(imported);
 
-        expect(resource).toBe(imported);
         expect(imported.stack).toBe(stack);
         expect(imported.node.id).toBe('Imported');
         expect(imported.env.account).toBe('123456789012');
