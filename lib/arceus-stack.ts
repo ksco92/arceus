@@ -30,6 +30,7 @@ import {
     CfnPermissions,
     CfnResource,
 } from 'aws-cdk-lib/aws-lakeformation';
+
 import {
     IcebergDataFormat,
     IcebergFormatVersion,

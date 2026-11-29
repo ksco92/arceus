@@ -5,6 +5,7 @@ import {
     Match,
     Template,
 } from 'aws-cdk-lib/assertions';
+
 import {
     IcebergSparkSmokeStack,
 } from '../lib/iceberg-spark-smoke-stack';

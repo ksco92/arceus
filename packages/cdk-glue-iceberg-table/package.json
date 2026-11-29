@@ -51,9 +51,9 @@
         "watch": "jsii -w --silence-warnings=reserved-word",
         "package": "jsii-pacmak",
         "package:python": "jsii-pacmak -t python",
-        "test": "jest",
-        "lint": "eslint . --ext .ts,.tsx --report-unused-disable-directives --max-warnings=0 --ignore-pattern '**/*.d.ts'",
-        "lint:fix": "eslint . --ext .ts,.tsx --report-unused-disable-directives --max-warnings=0 --fix --ignore-pattern '**/*.d.ts'",
+        "test": "max-lint test",
+        "lint": "max-lint lint --check",
+        "lint:fix": "max-lint lint",
         "clean": "rm -rf node_modules build dist .jsii tsconfig.json",
         "prepublishOnly": "npm run build && npm test"
     },
@@ -62,22 +62,31 @@
         "constructs": "^10.8.1"
     },
     "devDependencies": {
-        "@eslint/js": "^10.0.1",
-        "@types/jest": "^30.0.0",
         "@types/node": "^24.19.2",
-        "@typescript-eslint/eslint-plugin": "^8.71.2",
-        "@typescript-eslint/parser": "^8.71.2",
         "aws-cdk-lib": "^2.273.0",
         "constructs": "^10.8.1",
-        "eslint": "^10.13.0",
-        "eslint-plugin-jest": "^29.17.0",
-        "eslint-plugin-jsdoc": "^65.5.5",
-        "globals": "^17.13.0",
-        "jest": "^30.5.2",
         "jsii": "^6.0.18",
         "jsii-pacmak": "^1.141.0",
-        "ts-jest": "^29.4.15",
-        "typescript": "~6.0.3"
+        "max-lint": "0.1.1"
+    },
+    "max-lint": {
+        "paths": [
+            "lib"
+        ],
+        "testPaths": [
+            "test"
+        ],
+        "coverageSource": [
+            "lib/**/*.ts"
+        ],
+        "coverageDir": "build/coverage",
+        "tsconfig": "tsconfig.dev.json",
+        "exclude": [
+            "test/packed-consumer/**"
+        ],
+        "assertFunctions": [
+            "template.*"
+        ]
     },
     "engines": {
         "node": ">=22.14"

@@ -4,6 +4,7 @@ import {
 import {
     CfnTable,
 } from 'aws-cdk-lib/aws-glue';
+
 import {
     IcebergStructFieldDefinition,
     IcebergType,
@@ -32,9 +33,6 @@ import {
 import {
     IcebergSortField,
 } from './iceberg-sort-field';
-import {
-    IcebergTableProps,
-} from './iceberg-table';
 
 /** Largest field id the Iceberg spec allows (`Integer.MAX_VALUE - 200`). */
 const MAX_FIELD_ID = 2147483447;
@@ -66,7 +64,16 @@ export function validateLocation(location: string): void {
 }
 
 /** @internal */
-export function validateProps(props: IcebergTableProps): void {
+export interface IcebergTableValidationInput {
+    readonly tableName: string;
+    readonly catalogId?: string;
+    readonly columns: IcebergColumn[];
+    readonly location: string;
+    readonly formatVersion: IcebergFormatVersion;
+}
+
+/** @internal */
+export function validateProps(props: IcebergTableValidationInput): void {
     validateTableName(props.tableName);
     validateCatalogId(props.catalogId);
     if (props.columns.length === 0) {

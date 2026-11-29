@@ -13,6 +13,7 @@ import {
     CfnTable,
     Database,
 } from 'aws-cdk-lib/aws-glue';
+
 import {
     IcebergColumn,
     IcebergDataFormat,

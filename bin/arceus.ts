@@ -2,6 +2,7 @@
 import {
     App,
 } from 'aws-cdk-lib';
+
 import {
     ArceusStack,
 } from '../lib/arceus-stack';

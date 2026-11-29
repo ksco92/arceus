@@ -164,7 +164,9 @@ The root lockfile carries two packages that run a script at `npm ci`:
 downloads the platform's native binding from the registry without an
 integrity check when the pinned `@unrs/resolver-binding-*` optional
 dependency is absent) and `@parcel/watcher` (`install`, a no-op unless
-`npm_config_build_from_source=true`). Both arrive through Jest 30.
+`npm_config_build_from_source=true`). Both arrive through `max-lint`
+(Jest 30, and `unrs-resolver` also through `eslint-plugin-import-x` /
+`eslint-import-resolver-typescript`).
 Accepted because CI and publish run on linux-x64-gnu, where the
 lockfile pins both bindings with integrity hashes. Revisit if a
 workflow runs on another platform or with `--omit=optional`. A new

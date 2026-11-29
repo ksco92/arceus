@@ -15,6 +15,7 @@ import {
 import {
     Bucket,
 } from 'aws-cdk-lib/aws-s3';
+
 import {
     IcebergFormatVersion,
     IcebergTable,

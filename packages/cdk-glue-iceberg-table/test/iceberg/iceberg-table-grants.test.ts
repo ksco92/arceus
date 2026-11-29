@@ -22,6 +22,7 @@ import {
     IKey,
     Key,
 } from 'aws-cdk-lib/aws-kms';
+
 import {
     IcebergFormatVersion,
     IcebergTable,
