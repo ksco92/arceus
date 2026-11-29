@@ -456,7 +456,7 @@ With matching properties, removal policy, and logical ID, the synthesized `AWS::
 All symbols exported by `cdk-glue-iceberg-table` (in Python, `cdk_glue_iceberg_table`):
 
 - **`IcebergTable`**: the L2 construct, exposing `tableArn`, `tableName`, `database`, `location`, `encryptionKey`, `dataFormat`, `formatVersion`, `resource` (the underlying `CfnTable` child `'Resource'`), `grantRead` / `grantWrite` / `grantReadWrite`, `fromIcebergTableAttributes(...)`, and `creationOrderFieldIds(columns)` (`creation_order_field_ids` in Python; names containing `.` or `` ` `` are backquoted).
-- **`IIcebergTable`**: public interface implemented by `IcebergTable` and tables returned by `fromIcebergTableAttributes`.
+- **`IIcebergTable`**: public interface (extending `IResource`) implemented by `IcebergTable` and tables returned by `fromIcebergTableAttributes`.
 - **`IcebergTableProps`**: constructor properties interface for `IcebergTable`.
 - **`IcebergTableAttributes`**: attributes interface for `IcebergTable.fromIcebergTableAttributes`.
 - **`IcebergTableGrantOptions`**: options interface for grant methods (`lakeFormationDataAccess`, `catalogEncryptionKey`).

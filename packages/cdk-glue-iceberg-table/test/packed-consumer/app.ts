@@ -1,5 +1,6 @@
 import {
     App,
+    IResource,
     Stack,
 } from 'aws-cdk-lib';
 import {
@@ -9,6 +10,7 @@ import {
     Database,
 } from 'aws-cdk-lib/aws-glue';
 import {
+    IIcebergTable,
     IcebergFormatVersion,
     IcebergPartitionTransform,
     IcebergTable,
@@ -17,7 +19,7 @@ import {
 
 const app = new App();
 const stack = new Stack(app, 'PackedConsumer');
-new IcebergTable(stack, 'Orders', {
+const table: IIcebergTable = new IcebergTable(stack, 'Orders', {
     database: new Database(stack, 'Db', {
         databaseName: 'analytics',
     }),
@@ -46,5 +48,10 @@ new IcebergTable(stack, 'Orders', {
         },
     ],
 });
+
+const resource: IResource = table;
+if (resource.stack !== stack) {
+    throw new Error('Expected IIcebergTable to expose the parent stack via IResource');
+}
 
 Template.fromStack(stack).resourceCountIs('AWS::Glue::Table', 1);
