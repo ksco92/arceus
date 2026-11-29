@@ -4,6 +4,8 @@ Releases up to 0.22.1 predate this file; their breaking changes are in [UPGRADIN
 
 ## Unreleased
 
+## 0.24.0
+
 - (breaking) `IIcebergTable` now extends `IResource`, exposing `node`, `stack`, `env`, and `applyRemovalPolicy` on interface-typed table references (additive for callers of `IcebergTable` and `fromIcebergTableAttributes`; breaking only for custom implementations of `IIcebergTable`).
 - (patch) Adopt `max-lint` to consolidate ESLint, TypeScript, and Jest configuration across both workspaces and break the internal `iceberg-table.ts` / `iceberg-table-render.ts` import cycle (no public API or synthesized template changes).
 - (patch) Fix the README partition-update example to continue the quick-start `orders` table without colliding on `fieldId` `1001`, add above-the-fold scope qualifiers for single-declaration validation and untested `cdk import` (removing the duplicate comparison bullet and moving the Athena v2-only note to Known limitations), and narrow exit code `0` wording in `docs/field-ids.md`.
