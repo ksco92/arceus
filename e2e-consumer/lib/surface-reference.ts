@@ -16,6 +16,7 @@
  * type lives below.
  */
 import type {
+    IResource,
     Resource,
 } from 'aws-cdk-lib';
 import type {
@@ -151,7 +152,7 @@ const fromAttributes = IcebergTable.fromIcebergTableAttributes;
 
 const creationOrderFieldIds = IcebergTable.creationOrderFieldIds;
 
-const iIcebergTableKeys: Record<keyof IIcebergTable, true> = {
+const iIcebergTableKeys: Record<Exclude<keyof IIcebergTable, keyof IResource>, true> = {
     tableArn: true,
     tableName: true,
     database: true,
@@ -161,6 +162,8 @@ const iIcebergTableKeys: Record<keyof IIcebergTable, true> = {
     grantWrite: true,
     grantReadWrite: true,
 };
+
+const iIcebergTableIsResource: (t: IIcebergTable) => IResource = (t) => t;
 
 const icebergTableKeys: Record<Exclude<keyof IcebergTable, keyof Resource>, true> = {
     ...iIcebergTableKeys,
@@ -276,6 +279,7 @@ export const SURFACE_ANCHORS = {
     fromAttributes,
     creationOrderFieldIds,
     iIcebergTableKeys,
+    iIcebergTableIsResource,
     icebergTableKeys,
     icebergTablePropsKeys,
     icebergTableAttributesKeys,
