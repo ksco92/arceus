@@ -41,15 +41,12 @@ the `## Unreleased` heading of `CHANGELOG.md`, which becomes
 notes sit under it; a release with no breaking change leaves
 `UPGRADING.md` untouched.
 
-While the package is pre-1.0 (`0.y.z`, the current state), the version is
-a minor bump when any pending line is `(minor)` or `(breaking)` and a
-patch bump otherwise; `.github/scripts/release-policy.js` also accepts
-an exact `0.y.z` → `1.0.0` jump (with at least one pending line, and
-`UPGRADING.md` when `(breaking)` is present) when the owner decides to
-graduate to stable. Once the package is at `1.0.0` or later,
-`release-policy.js` enforces standard semver: any `(breaking)` line
-requires a major bump, else any `(minor)` line requires a minor bump,
-and `(patch)`-only requires a patch bump.
+At `1.0.0` and later, `.github/scripts/release-policy.js` enforces standard
+semver: any `(breaking)` line requires a major bump, else any `(minor)`
+line requires a minor bump, and `(patch)`-only requires a patch bump. (On
+`0.y.z`, it caps non-graduation bumps at minor and accepts an exact
+`0.y.z` → `1.0.0` jump with at least one pending line, and `UPGRADING.md`
+when `(breaking)` is present.)
 
 `.github/workflows/publish.yml` publishes to each of npm and PyPI when
 the version on `main` differs from that registry's version. Its
@@ -58,11 +55,10 @@ section, with the tag `v<version>` on the commit the run built unless
 the tag exists; it runs only when the run published to at least one
 registry and every publish job that ran succeeded. Then
 `e2e-consumer/`, which consumes the **published** npm package, moves to
-the new version: while the package is pre-1.0 a `^0.y.z` range does not
-cross a minor, so bump both the range in `e2e-consumer/package.json`
-and the lockfile (`npm install cdk-glue-iceberg-table@<version>
---package-lock-only` in `e2e-consumer/`), in a small follow-up PR. The
-surface-anchor test only catches a rename when the lock pin matches the
+the new version in a small follow-up PR: update `e2e-consumer/package.json`
+to the new range and refresh `e2e-consumer/package-lock.json` (`npm install
+cdk-glue-iceberg-table@<version> --package-lock-only` in `e2e-consumer/`).
+The surface-anchor test only catches a rename when the lock pin matches the
 version being reviewed, so a stale pin silently weakens the guarantee.
 
 Only the latest release line is maintained. If an older version ever
