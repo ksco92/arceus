@@ -4,6 +4,8 @@ Releases up to 0.22.1 predate this file; their breaking changes are in [UPGRADIN
 
 ## Unreleased
 
+## 1.0.0
+
 - (patch) Mark the package `stability: "stable"` in the manifest and update the README status for `1.0.0` stability (standard semver).
 
 ## 0.24.0
